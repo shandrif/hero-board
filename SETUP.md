@@ -2,20 +2,27 @@
 
 ## 1. Database (one time)
 Supabase → project **hm-fieldnote** → SQL Editor → New query → paste all of `supabase-setup.sql` → Run.
-It only adds Hero Board tables (names start with `hb_`). Trackit is not touched.
+Then run `supabase-patch-1.sql` … `supabase-patch-10.sql` the same way, **in number order**.
+They only add or change Hero Board objects (names start with `hb_`). Trackit is not touched.
 
 ## 2. Put the site online (GitHub Pages, free)
-1. On GitHub, create a new public repository called `hero-board`.
-2. Upload these files: `index.html`, `admin.html`, `staff.html`, `style.css`, `common.js`, `config.js`.
-3. Repository → Settings → Pages → Source: "Deploy from a branch" → Branch: `main`, folder `/ (root)` → Save.
-4. After a minute your site is at `https://shandrif.github.io/hero-board/`.
+The repository is `shandrif/hero-board`. GitHub Pages publishes `main`, folder `/ (root)` (Repository → Settings → Pages → Source: "Deploy from a branch").
+The custom domain comes from the `CNAME` file, so the site is at **https://heroboard.hmreport.com/** (GitHub normally redirects the old `shandrif.github.io/hero-board/` address there).
+
+Files the site needs (all in the repository root):
+- Pages: `index.html`, `admin.html`, `staff.html`
+- Scripts and styles: `common.js`, `config.js`, `export.js`, `motion.js`, `updates.js`, `style.css`
+- App icon and install: `manifest.json`, `icon.svg`, `icon-192.png`, `icon-512.png`, `apple-touch-icon.png`, `favicon-32.png`
+- GitHub Pages: `CNAME` (custom domain), `.nojekyll`
+
+Not part of the site: `supabase-setup.sql` and `supabase-patch-*.sql` (run in Supabase, step 1), `supabase/functions/hb-media` (Supabase Edge Function for photos/videos in a private Cloudflare R2 bucket; secrets `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `R2_BUCKET`), `scripts/span_sync.py` (weekly Span of Control sync).
 
 ## 3. Pages
 | Page | Who | Address |
 |---|---|---|
-| Sign in (everyone) | You and store managers | `…/hero-board/` — User ID "Admin" for you, Store ID (HM001…) for stores |
-
-| Staff | Staff (opened from the WhatsApp link) | made automatically |
+| Sign in (everyone) | You and store managers | `https://heroboard.hmreport.com/` — User ID "Admin" for you, Store ID (HM001…) for stores |
+| Admin | You | `…/admin.html` — opens automatically after the admin signs in |
+| Staff | Staff (opened from the WhatsApp link) | `…/staff.html?k=…` — made automatically per store |
 
 ## 4. Weekly routine
 1. Admin → **Hero Weeks** → New hero week → add products (or upload the product template) → **Publish**.
